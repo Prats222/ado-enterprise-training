@@ -30,6 +30,16 @@ steps:
   - script: dotnet test tests/TrainingApi.Tests/TrainingApi.Tests.csproj --configuration Release --logger "trx;LogFileName=tests.trx"
     displayName: Run unit tests
 
+  - script: dotnet publish src/TrainingApi/TrainingApi.csproj -c Release -o $(Build.ArtifactStagingDirectory)
+    displayName: Publish API
+
+  - task: PublishBuildArtifacts@1
+    displayName: Publish build artifact
+    inputs:
+      PathtoPublish: $(Build.ArtifactStagingDirectory)
+      ArtifactName: TrainingApi
+      publishLocation: Container
+
   - task: PublishTestResults@2
     displayName: Publish test results
     condition: succeededOrFailed()
