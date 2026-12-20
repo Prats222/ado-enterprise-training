@@ -9,13 +9,7 @@ app.MapGet("/health", () => Results.Ok(new { status = "healthy" }));
 
 app.MapGet("/api/tasks", (string? status, TaskStore store) =>
 {
-    var tasks = store.GetAll();
-
-    if (!string.IsNullOrWhiteSpace(status))
-    {
-        tasks = tasks.Where(task =>
-            string.Equals(task.Status, status, StringComparison.OrdinalIgnoreCase)).ToList();
-    }
+    var tasks = TaskFilter.ByStatus(store.GetAll(), status);
 
     return Results.Ok(tasks);
 });
