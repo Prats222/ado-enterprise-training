@@ -1,3 +1,4 @@
+using TrainingApi;
 using Xunit;
 
 public class TaskStoreTests
